@@ -1,5 +1,5 @@
 {
-raylib ver 6.2
+raylib ver 6.5-dev
 A simple and easy-to-use library to enjoy videogames programming ( www.raylib.com )
 Pascal header by Gunko Vadim (@guvacode)
 }
@@ -847,6 +847,7 @@ const
        CUBEMAP_LAYOUT_LINE_HORIZONTAL     = TCubemapLayout(2); // Layout is defined by an horizontal line with faces
        CUBEMAP_LAYOUT_CROSS_THREE_BY_FOUR = TCubemapLayout(3); // Layout is defined by a 3x4 cross with cubemap faces
        CUBEMAP_LAYOUT_CROSS_FOUR_BY_THREE = TCubemapLayout(4); // Layout is defined by a 4x3 cross with cubemap faces
+       CUBEMAP_LAYOUT_PANORAMA            = TCubemapLayout(5); // Layout is defined by a 2:1 equirectangular panorama image
 
    (* Font type, defines generation method *)
    type
@@ -1021,6 +1022,8 @@ function GetMonitorName(monitor: Integer): PAnsiChar; cdecl; external {$IFNDEF R
 procedure SetClipboardText(const text: PAnsiChar); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'SetClipboardText';
 {Get clipboard text content}
 function GetClipboardText: PAnsiChar; cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'GetClipboardText';
+{Set clipboard image content}
+function SetClipboardImage(image: TImage): Boolean; cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'SetClipboardImage';
 {Get clipboard image content}
 function GetClipboardImage: TImage; cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'GetClipboardImage';
 {Enable waiting for events on EndDrawing(), no automatic event polling}

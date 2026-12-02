@@ -479,16 +479,16 @@ procedure rlRotatef(angle, x, y, z: Single); cdecl; external {$IFNDEF RAY_STATIC
 procedure rlScalef(x, y, z: Single); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlScalef';
 {Multiply the current matrix by another matrix}
 procedure rlMultMatrixf(const matf: PSingle); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlMultMatrixf';
-procedure rlFrustum(left, right, bottom, top, znear, zfar: Double); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlFrustum';
-procedure rlOrtho(left, right, bottom, top, znear, zfar: Double); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlOrtho';
+procedure rlFrustum(left, right, bottom, top, znear, zfar: Single); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlFrustum';
+procedure rlOrtho(left, right, bottom, top, znear, zfar: Single); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlOrtho';
 {Set the viewport area}
 procedure rlViewport(x, y, width, height: Integer); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlViewport';
 {Set clip planes distances}
 procedure rlSetClipPlanes(nearPlane, farPlane: Double); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlSetClipPlanes';
 {Get cull plane distance near}
-function rlGetCullDistanceNear(): Double; cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlGetCullDistanceNear';
+function rlGetCullDistanceNear(): Single; cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlGetCullDistanceNear';
 {Get cull plane distance far}
-function rlGetCullDistanceFar(): Double; cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlGetCullDistanceFar';
+function rlGetCullDistanceFar(): Single; cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlGetCullDistanceFar';
 
 //------------------------------------------------------------------------------------
 // Functions Declaration - Vertex level operations
@@ -745,6 +745,8 @@ function rlLoadTextureCubemap(const data: Pointer; size: Integer; format: TrlPix
 procedure rlUpdateTexture(id: LongWord; offsetX, offsetY, width, height: Integer; format: TrlPixelFormat; const data: Pointer); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlUpdateTexture';
 {Get OpenGL internal formats}
 procedure rlGetGlTextureFormats(format: TrlPixelFormat; glInternalFormat, glFormat, glType: PCardinal); cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlGetGlTextureFormats';
+{Get pixel data size in bytes (image or texture)}
+function rlGetPixelDataSize(width, height, format: Integer): Integer; cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlGetPixelDataSize';
 {Get name string for pixel format}
 function rlGetPixelFormatName(format: TrlPixelFormat): PAnsiChar; cdecl; external {$IFNDEF RAY_STATIC}cDllName{$ENDIF} name 'rlGetPixelFormatName';
 {Unload texture from GPU memory}
